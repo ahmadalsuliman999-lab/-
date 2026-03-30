@@ -1,0 +1,241 @@
+
+:root { --main-red: #d32f2f; --dark-red: #b71c1c; --yellow: #ffeb3b; }
+body, html { margin: 0; padding: 0; height: 100%; font-family: sans-serif; direction: rtl; overflow: hidden; }
+
+.navbar { background: linear-gradient(90deg, var(--dark-red), var(--main-red)); height: 70px; display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.15); z-index: 1000; position: relative; }
+.nav-container { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 0 20px; }
+.nav-icons-wrapper { display: flex; gap: 20px; background: rgba(255,255,255,0.2); padding: 5px 20px; border-radius: 50px; }
+.nav-btn { background: white; color: var(--main-red); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; transition: 0.3s; }
+.nav-btn.active { background: var(--yellow) !important; transform: scale(1.1); }
+
+.app-layout { display: flex; height: calc(100vh - 70px); }
+.sidebar { width: 280px; background: white; border-left: 1px solid #eee; overflow-y: auto; }
+.sidebar-header { padding: 15px; border-bottom: 2px solid var(--main-red); text-align: center; }
+
+.preview-area { flex: 1; background: white; overflow-y: auto; position: relative; }
+#main-viewer { width: 100%; height: 100%; border: none; }
+
+/* --- 2. التصميم الانسيابي السلس لواجهة المدرس في style.css --- */
+
+.mounira-profile-streamlined {
+    background: #ffffff; /* خلفية بيضاء نقية وساكنة */
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    direction: rtl; /* لضمان الترتيب العربي السلس */
+}
+
+.profile-stream-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* مسافات محكومة للتسلسل */
+}
+
+/* هيدر الصفحة الانسيابي */
+.stream-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee; /* خط فاصل ناعم جداً */
+}
+
+.teacher-initials {
+    color: var(--dark-red);
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'serif';
+    position: relative;
+    padding-right: 15px;
+}
+
+/* لمسة حمراء ناعمة خلف الأحرف */
+.teacher-initials::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 80%;
+    background: var(--main-red);
+    border-radius: 5px;
+}
+
+.header-text h1 {
+    font-size: 3rem;
+    color: var(--dark-red);
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.header-text p {
+    font-size: 1.2rem;
+    color: #555;
+    margin: 5px 0 0;
+    font-weight: 300;
+}
+
+/* المحتوى الانسيابي المتصل */
+.stream-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.content-section {
+    padding: 25px 0;
+    border-bottom: 1px solid #f9f9f9; /* خط فاصل أرق للفقرات */
+    transition: 0.3s;
+}
+
+/* تأثير بسيط عند المرور لجذب الانتباه */
+.content-section:hover {
+    padding-right: 15px; /* انزلاق بسيط لليسار */
+    border-right: 4px solid var(--main-red); /* خط أحمر جانبي ناعم */
+    background: #fffafa; /* خلفية حمراء باهتة جداً */
+}
+
+.content-section h2 {
+    color: var(--main-red);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.content-section h2 i {
+    font-size: 1.4rem;
+    opacity: 0.8;
+}
+
+.content-section p {
+    color: #333;
+    font-size: 1.2rem;
+    line-height: 2; /* تباعد سطري مريح جداً للقراءة السلسة */
+    margin: 0;
+    font-weight: 300;
+    text-align: justify; /* محاذاة النص لجعل الأسطر متساوية */
+}
+
+/* قسم التواصل الانسيابي */
+.stream-footer {
+    padding-top: 40px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.stream-footer h3 {
+    color: #444;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.contact-buttons-fancy {
+    display: flex;
+    gap: 15px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.fancy-btn {
+    flex: 1;
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.btn-call { background: var(--main-red); }
+.btn-whatsapp { background: #25d366; }
+
+.fancy-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* تأثيرات الظهور الحركية الناعمة */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* متجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .mounira-profile-streamlined { padding: 20px; }
+    .stream-header { flex-direction: column; text-align: center; }
+    .teacher-initials { padding-right: 0; margin-bottom: 10px; }
+    .teacher-initials::before { display: none; }
+    .header-text h1 { font-size: 2.2rem; }
+    .contact-buttons-fancy { flex-direction: column; }
+    .content-section:hover { padding-right: 0; border-right: none; }
+}.profile-header { border-right: 5px solid var(--main-red); padding-right: 15px; margin-bottom: 30px; }
+.contact-group { display: flex; gap: 15px; margin-top: 20px; }
+.contact-btn { flex: 1; text-decoration: none; padding: 15px; border-radius: 10px; color: white; text-align: center; font-weight: bold; }
+.btn-call { background: var(--main-red); }
+.btn-whatsapp { background: #25d366; }
+
+.quiz-container { padding: 30px; max-width: 500px; margin: 30px auto; background: #fffafa; border-radius: 15px; text-align: center; border: 1px solid #eee; }
+.progress-container { background: #eee; height: 8px; border-radius: 5px; margin-bottom: 20px; }
+.progress-fill { background: var(--main-red); height: 100%; transition: 0.3s; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.option-btn { padding: 12px; border: 1px solid var(--main-red); background: white; border-radius: 8px; cursor: pointer; }
+.next-btn { margin-top: 20px; padding: 10px 30px; background: var(--dark-red); color: white; border: none; border-radius: 5px; cursor: pointer; }
+
+.brand-logo { color: white; display: flex; align-items: center; gap: 10px; }
+.logo-icon { background: white; color: var(--main-red); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.file-item { padding: 12px; cursor: pointer; border-bottom: 1px solid #f9f9f9; }
+.file-item:hover { background: #fff5f5; }
+/*************************/
+/* تنسيقات إضافية لنظام الدروس */
+.search-box-container { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+.search-box { position: relative; }
+.search-box input {
+    width: 100%; padding: 10px 35px 10px 10px;
+    border: 1px solid #ddd; border-radius: 8px; outline: none;
+}
+.search-box i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #888; }
+
+.back-btn {
+    background: #f0f0f0; border: none; padding: 8px; border-radius: 5px;
+    cursor: pointer; font-weight: bold; color: var(--main-red); width: 100%;
+}
+.back-btn:hover { background: #e0e0e0; }
+
+.file-info { display: flex; align-items: center; gap: 10px; }
+.empty-msg { text-align: center; padding: 20px; color: #777; font-style: italic; }
+/* تنسيقات صندوق البحث والرسائل */
+.search-box-container { padding: 15px; border-bottom: 1px solid #eee; }
+.search-box { position: relative; margin-bottom: 10px; }
+.search-box input {
+    width: 100%; padding: 10px 35px 10px 10px;
+    border: 1px solid #ddd; border-radius: 20px; outline: none;
+}
+.search-box i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #888; }
+
+.back-btn {
+    width: 100%; background: #f8f8f8; border: 1px solid #ddd;
+    padding: 8px; border-radius: 5px; cursor: pointer; color: var(--main-red); font-weight: bold;
+}
+
+.loading-status, .empty-msg, .error-msg {
+    padding: 30px; text-align: center; color: #666; font-size: 0.95rem;
+}
+.loading-status i { margin-left: 10px; color: var(--main-red); }
+.error-msg { color: #d32f2f; }

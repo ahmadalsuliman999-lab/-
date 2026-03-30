@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصتي التعليمية - منيرة عاصي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="brand-logo">
+            <div class="logo-icon">MA</div>
+            <div class="logo-text">
+                <span class="teacher-name">منيره عاصي</span>
+                <span class="sub-text">English Academy</span>
+            </div>
+        </div>
+
+        <div class="nav-icons-wrapper">
+            <button class="nav-btn" onclick="goHome()" title="الدروس"><i class="fas fa-home"></i></button>
+            <button class="nav-btn" onclick="showOptions()" title="الاختبارات"><i class="fas fa-tasks"></i></button>
+            <button class="nav-btn" onclick="showAbout()" title="عن المدرس"><i class="fas fa-user-tie"></i></button>
+        </div>
+        <div style="width:50px"></div> </div>
+</header>
+
+<div class="app-layout">
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3><i class="fas fa-folder-open"></i> الدروس</h3>
+        <div class="search-box-container">
+            <div class="search-box">
+                <input type="text" id="lessonSearch" placeholder="ابحث عن درس..." onkeyup="filterLessons()">
+                <i class="fas fa-search"></i>
+            </div>
+            <button id="backBtn" class="back-btn" onclick="goHome()" style="display:none;">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+        </div>
+    </div>
+    <ul id="file-list" class="file-tree"></ul>
+</aside>       
+
+    <main class="preview-area">
+        <div id="placeholder-msg" class="placeholder">
+            
+       
+        </div>
+        <iframe id="main-viewer" src="" allow="autoplay"></iframe>
+        
+        <div id="quiz-section" class="quiz-container" style="display:none;">
+            <div class="progress-container"><div id="progressBar" class="progress-fill" style="width: 0%"></div></div>
+            <h2 id="questionText"></h2>
+            <div id="optionsContainer" class="options"></div>
+            <p id="quiz-message" style="margin-top:15px; font-weight:bold;"></p>
+            <button id="nextBtn" class="next-btn" style="display:none;" onclick="loadNextQuestion()">السؤال التالي</button>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="script1.js"></script>
+
+</body>
+</html>
